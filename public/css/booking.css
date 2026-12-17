@@ -1,0 +1,211 @@
+/* FACILITY DETAILS + TIME SELECTION - also holds shared panel/form styles
+   Owner: Karim */
+
+
+/* ---- Sub-page header and back button ---- */
+.subpage-header {
+  padding: 26px 7% 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.back-button {
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+/* ---- Facility detail page ---- */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.35fr .75fr;
+  gap: 25px;
+  padding: 15px 7% 65px;
+  max-width: 1400px;
+  margin: auto;
+}
+.detail-hero {
+  height: 290px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.detail-hero .facility-visual {
+  height: 100%;
+}
+.detail-info {
+  padding: 24px 0;
+}
+.detail-info h1,
+.page-title-row h1 {
+  font: 800 34px Manrope;
+  letter-spacing: -1.4px;
+  margin: 4px 0 10px;
+}
+.detail-info p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.detail-amenities {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.detail-amenities .amenity {
+  font-size: 11px;
+  padding: 9px 11px;
+}
+
+/* ---- Shared: white panel, text and form fields ---- */
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(25,53,39,.035);
+}
+.detail-price-card {
+  align-self: start;
+  position: sticky;
+  top: 105px;
+}
+.detail-price-card .price-big {
+  font: 800 30px Manrope;
+  margin: 10px 0;
+}
+.detail-price-card .price-big small {
+  font: 500 12px 'DM Sans';
+  color: var(--muted);
+}
+.detail-price-card ul {
+  padding-left: 18px;
+  line-height: 2;
+  color: #69766e;
+  font-size: 12px;
+}
+
+/* ---- Booking layout (availability, checkout, payment) ---- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(280px,.7fr);
+  gap: 22px;
+  padding: 12px 7% 70px;
+  max-width: 1250px;
+  margin: auto;
+}
+.booking-panel h2 {
+  font: 800 29px Manrope;
+  letter-spacing: -1px;
+  margin: 5px 0 8px;
+}
+.muted {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.form-label {
+  display: block;
+  margin: 22px 0 8px;
+}
+.form-control {
+  width: 100%;
+  border: 1px solid #dfe6df;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--ink);
+}
+.form-control:focus {
+  border-color: var(--green);
+}
+
+/* ---- Time slots ---- */
+.slot-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 12px;
+}
+.slot-heading strong {
+  font-size: 13px;
+}
+.slot-heading .muted {
+  font-size: 11px;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+.slot-btn {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px 7px;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 700;
+}
+.slot-btn small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 5px;
+}
+.slot-btn:hover,
+.slot-btn.selected {
+  border-color: var(--green);
+  background: var(--mint);
+  color: var(--green);
+}
+.slot-btn.unavailable {
+  opacity: .35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.tiny-note {
+  font-size: 10px;
+  color: #8b968e;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* ---- Booking summary box ---- */
+.summary-panel {
+  align-self: start;
+  background: #f0f5ef;
+  box-shadow: none;
+}
+.summary-panel h3 {
+  font: 800 17px Manrope;
+  margin: 0 0 18px;
+}
+.summary-facility {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce7dc;
+  font-size: 12px;
+}
+.summary-line span:first-child {
+  color: var(--muted);
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  font-weight: 800;
+}
+.summary-total strong {
+  font: 800 22px Manrope;
+}
