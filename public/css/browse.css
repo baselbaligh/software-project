@@ -1,0 +1,474 @@
+/* FIND A COURT - hero, sport cards, search, facility cards
+   Owner: Youssef */
+
+
+/* ---- Hero banner ---- */
+.hero {
+  background: var(--green-dark);
+  min-height: 420px;
+  padding: 62px 8% 55px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  right: 3%;
+  top: -35%;
+  box-shadow: 0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+/* ---- Shared: small uppercase label above headings ---- */
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: #72937f;
+  display: block;
+  margin-bottom: 12px;
+}
+.hero .eyebrow {
+  color: var(--lime);
+}
+.eyebrow-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.hero h1,
+.auth-art h1 {
+  font: 800 clamp(38px,5vw,62px)/1.06 Manrope,sans-serif;
+  letter-spacing: -2.7px;
+  margin: 16px 0;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--lime);
+}
+.hero-content>p {
+  color: #c8d8ce;
+  line-height: 1.8;
+  max-width: 400px;
+  font-size: 15px;
+}
+.hero-stats {
+  display: flex;
+  gap: 34px;
+  margin-top: 35px;
+}
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-stats strong {
+  font: 800 18px Manrope;
+  color: #fff;
+}
+.hero-stats span {
+  font-size: 11px;
+  color: #a9c0b2;
+}
+.hero-art {
+  height: 300px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.court {
+  position: absolute;
+  width: 270px;
+  height: 360px;
+  border: 2px solid rgba(204,242,107,.8);
+  border-radius: 8px;
+  transform: rotate(35deg);
+  background: repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 42px,rgba(255,255,255,.12) 43px 44px);
+}
+.court-back {
+  transform: rotate(35deg) translate(27px,-10px);
+  opacity: .28;
+}
+.court-front {
+  overflow: hidden;
+  box-shadow: 0 20px 50px #092e21;
+}
+.court-front:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px solid rgba(204,242,107,.8);
+}
+.center-circle {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px solid rgba(204,242,107,.8);
+  border-radius: 50%;
+  left: calc(50% - 45px);
+  top: calc(50% - 45px);
+}
+.court-line {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid rgba(204,242,107,.7);
+  border-right: 2px solid rgba(204,242,107,.7);
+}
+.ball {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--lime);
+  right: 7%;
+  top: 16%;
+  box-shadow: inset -9px -7px 0 rgba(27,91,55,.1),0 16px 25px #092e21;
+}
+.ball:after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  clip-path: polygon(0 0,100% 0,100% 35%,0 35%);
+}
+.floating-card {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 14px 17px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: var(--shadow);
+}
+.float-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+.floating-card strong {
+  font-size: 12px;
+}
+.floating-card small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+.content-section {
+  padding: 60px 7% 75px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+/* ---- Shared: section headings and text buttons ---- */
+.section-heading,
+.page-title-row,
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+}
+.section-heading h2,
+.panel h2,
+.auth-panel h2 {
+  font: 800 26px Manrope,sans-serif;
+  letter-spacing: -.9px;
+  margin: 0 0 4px;
+}
+.text-button {
+  background: none;
+  border: 0;
+  color: var(--green);
+  font-weight: 800;
+  padding: 8px 0;
+}
+.text-button span {
+  margin-left: 8px;
+}
+
+/* ---- Sport picker cards ---- */
+.sport-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px;
+  margin: 25px 0 28px;
+}
+.sport-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 17px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transition: .18s;
+}
+.sport-card:hover,
+.sport-card.selected {
+  border-color: var(--green);
+  background: #f0f7f0;
+  transform: translateY(-2px);
+}
+.sport-symbol {
+  height: 35px;
+  width: 35px;
+  border-radius: 10px;
+  background: var(--mint);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--green);
+}
+.sport-card strong {
+  font-size: 13px;
+}
+.sport-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ---- Search and filter bar ---- */
+.search-panel {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.search-field label,
+.form-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: #738078;
+}
+.search-field input,
+.search-field select {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+}
+.search-button {
+  white-space: nowrap;
+}
+.results-heading {
+  margin: 50px 0 20px;
+  align-items: end;
+}
+.result-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- Facility cards ---- */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+.facility-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: .2s;
+}
+.facility-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.facility-visual {
+  height: 155px;
+  position: relative;
+  overflow: hidden;
+  background: #cdded0;
+  display: grid;
+  place-items: center;
+}
+.facility-visual:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,rgba(20,73,51,.08),rgba(20,73,51,.2));
+}
+.facility-visual .visual-shape {
+  position: absolute;
+  width: 76%;
+  height: 62%;
+  border: 2px solid rgba(255,255,255,.7);
+  transform: rotate(-10deg);
+  border-radius: 4px;
+}
+.facility-visual .visual-shape:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px solid rgba(255,255,255,.7);
+}
+.facility-visual .visual-shape:after {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  left: calc(50% - 25px);
+  top: calc(50% - 25px);
+}
+.facility-visual.football {
+  background: linear-gradient(135deg,#63936d,#255c46);
+}
+.facility-visual.padel {
+  background: linear-gradient(135deg,#9fbd8a,#47785a);
+}
+.facility-visual.tennis {
+  background: linear-gradient(135deg,#a6bb61,#487e5a);
+}
+.facility-visual.basketball {
+  background: linear-gradient(135deg,#d79a66,#9e5c37);
+}
+.facility-visual .sport-emoji {
+  font-size: 40px;
+  z-index: 1;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.12));
+}
+.visual-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255,255,255,.93);
+  color: var(--green);
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  z-index: 2;
+}
+.facility-body {
+  padding: 16px;
+}
+.facility-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+.facility-title-row h3 {
+  margin: 0;
+  font: 800 15px Manrope;
+  letter-spacing: -.4px;
+}
+.facility-rating {
+  font-size: 11px;
+  color: #a66b2e;
+  white-space: nowrap;
+}
+.facility-location {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 8px 0 13px;
+}
+.facility-amenities {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.amenity {
+  background: #f1f4f0;
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 9px;
+  color: #68776d;
+}
+.facility-card-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.price strong {
+  font: 800 17px Manrope;
+}
+.price small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+.small-btn {
+  padding: 9px 12px;
+  font-size: 11px;
+}
+
+/* ---- Owner call-to-action banner ---- */
+.owner-cta {
+  background: #e6efdf;
+  padding: 38px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.owner-cta h2 {
+  font: 800 25px Manrope;
+  letter-spacing: -.8px;
+  margin: 0 0 8px;
+}
+.owner-cta p {
+  margin: 0;
+  color: #6b7b70;
+}
