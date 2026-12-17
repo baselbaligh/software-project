@@ -1,0 +1,170 @@
+/* CHECKOUT + PAYMENT + CONFIRMATION - also holds the shared notice and .hidden
+   Owner: Mohamed */
+
+
+/* ---- Shared: info notice ---- */
+.notice {
+  background: #f5f7f4;
+  border: 1px solid #e4eae3;
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0;
+  color: #637168;
+}
+.notice span {
+  color: var(--green);
+  font-size: 16px;
+}
+.notice p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ---- Booking detail rows ---- */
+.booking-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.booking-detail-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.booking-detail-row strong {
+  text-align: right;
+  font-size: 12px;
+}
+
+/* ---- Payment options ---- */
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+  cursor: pointer;
+  position: relative;
+}
+.payment-option:has(input:checked) {
+  border-color: var(--green);
+  background: #f3f8f2;
+}
+.payment-option input {
+  accent-color: var(--green);
+}
+.payment-icon {
+  height: 36px;
+  width: 36px;
+  background: var(--mint);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  font-size: 18px;
+}
+.payment-option strong,
+.payment-option small {
+  display: block;
+}
+.payment-option strong {
+  font-size: 12px;
+}
+.payment-option small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.radio-dot {
+  margin-left: auto;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #bac7bc;
+  border-radius: 50%;
+}
+.payment-option:has(input:checked) .radio-dot {
+  border: 5px solid var(--green);
+}
+.pay-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.error-message {
+  background: #fff0ef;
+  border: 1px solid #f0c9c5;
+  color: #a13f3a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---- Shared: hide helper ---- */
+.hidden {
+  display: none!important;
+}
+
+/* ---- Confirmation page ---- */
+.confirmation-wrap {
+  max-width: 680px;
+  margin: 55px auto 75px;
+  text-align: center;
+  padding: 42px;
+}
+.success-mark {
+  width: 64px;
+  height: 64px;
+  background: var(--lime);
+  color: var(--green-dark);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 auto 22px;
+}
+.confirmation-wrap h1 {
+  font: 800 34px Manrope;
+  letter-spacing: -1.2px;
+  margin: 4px 0;
+}
+.confirmation-wrap>p {
+  margin-bottom: 24px;
+}
+.reference-box {
+  background: var(--mint);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 20px 0;
+}
+.reference-box small,
+.reference-box strong {
+  display: block;
+}
+.reference-box small {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: #6b8071;
+}
+.reference-box strong {
+  font: 800 20px Manrope;
+  color: var(--green);
+  margin-top: 6px;
+}
+.confirmation-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
