@@ -1,0 +1,179 @@
+/* MY RESERVATIONS + LOGIN/REGISTER - also holds shared page-title row
+   Owner: Yassin */
+
+
+/* ---- Shared: page title row ---- */
+.page-title-row {
+  padding: 45px 7% 25px;
+  align-items: center;
+}
+.page-title-row h1 {
+  margin: 0 0 8px;
+}
+.page-title-row p {
+  margin: 0;
+}
+
+/* ---- My reservations: tabs and tables ---- */
+.filter-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 0 7% 18px;
+}
+.tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+}
+.tab.active {
+  border-color: var(--green);
+  color: var(--green);
+}
+.table-panel {
+  margin: 0 7% 45px;
+  padding: 0;
+  overflow: hidden;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th {
+  text-align: left;
+  background: #f8faf7;
+  color: #819087;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 16px 18px;
+}
+td {
+  padding: 17px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+td strong {
+  font-size: 12px;
+}
+.table-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* ---- Status pills ---- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.status-confirmed {
+  background: #e4f5e7;
+  color: #277244;
+}
+.status-cancelled {
+  background: #fff0ed;
+  color: #b54d42;
+}
+.status-pending {
+  background: #fff4df;
+  color: #986e22;
+}
+.status-info {
+  background: #e8f0eb;
+  color: #456c53;
+}
+.status-warning {
+  background: #fff4df;
+  color: #986e22;
+}
+
+/* ---- Table action buttons and empty state ---- */
+.table-action {
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 11px;
+}
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+
+/* ---- Login and register ---- */
+.auth-layout {
+  max-width: 1050px;
+  margin: 45px auto 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 20px;
+}
+.auth-art {
+  background: var(--green-dark);
+  border-radius: 16px;
+  padding: 40px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+.auth-art .eyebrow {
+  color: var(--lime);
+}
+.auth-art h1 {
+  font-size: 43px;
+}
+.auth-art p {
+  color: #c4d7ca;
+  line-height: 1.8;
+  max-width: 280px;
+}
+.auth-ball {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 2px solid var(--lime);
+  border-radius: 50%;
+  right: -45px;
+  bottom: -55px;
+  color: transparent;
+  box-shadow: inset 0 0 0 18px transparent,0 0 0 30px rgba(199,243,107,.1),0 0 0 60px rgba(199,243,107,.05);
+}
+.auth-panel {
+  padding: 35px;
+  align-self: center;
+}
+.auth-panel h2 {
+  margin-top: 5px;
+}
+.auth-panel form {
+  margin-top: 20px;
+}
+.form-foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 20px 0;
+}
+.inline-link {
+  background: none;
+  border: 0;
+  color: var(--green);
+  font-weight: 800;
+  padding: 0;
+}
